@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>А.Тулгаа — Portfolio</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f4f6f9;
+      color: #1a1a2e;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 600px;
+    }
+
+    /* ======= FADE IN ANIMATION ======= */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero {
+      animation: fadeInUp 0.6s ease forwards;
+    }
+
+    .section {
+      opacity: 0;
+      animation: fadeInUp 0.6s ease forwards;
+    }
+
+    .section:nth-child(2) { animation-delay: 0.1s; }
+    .section:nth-child(3) { animation-delay: 0.2s; }
+    .section:nth-child(4) { animation-delay: 0.3s; }
+
+    /* ======= HERO ======= */
+    .hero {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      color: white;
+      padding: 3rem 2rem;
+      text-align: center;
+      border-radius: 16px;
+      margin-bottom: 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .avatar {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #6366f1, #14b8a6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: 600;
+      color: white;
+      margin: 0 auto 1.25rem;
+      border: 3px solid rgba(255, 255, 255, 0.2);
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    /* Аватар дээр хулгана тавихад томрох */
+    .avatar:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 20px rgba(99, 102, 241, 0.5);
+    }
+
+    .hero h1 {
+      font-size: 26px;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero .role {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.65);
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .hero .bio {
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.85);
+      line-height: 1.7;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: #0f6e56;
+      background: #e1f5ee;
+      padding: 5px 12px;
+      border-radius: 8px;
+      margin-top: 1rem;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #1d9e75;
+      /* Цэг анивчих */
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.8); }
+    }
+
+    /* ======= SECTION ======= */
+    .section {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 16px;
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+      transition: box-shadow 0.3s ease, transform 0.3s ease;
+    }
+
+    /* Section дээр хулгана тавихад өргөх */
+    .section:hover {
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+      transform: translateY(-2px);
+    }
+
+    .section-title {
+      font-size: 11px;
+      font-weight: 600;
+      color: #6b7280;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    /* ======= SKILLS ======= */
+    .skill-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .badge {
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .badge:hover {
+      transform: scale(1.05);
+      opacity: 0.85;
+    }
+
+    .badge.html { background: #faece7; color: #993c1d; }
+    .badge.css  { background: #e6f1fb; color: #185fa5; }
+    .badge.new  { background: #f0fdf4; color: #166534; }
+
+    /* Skill нэмэх товч */
+    .add-skill-btn {
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 16px;
+      border-radius: 8px;
+      border: 2px dashed #d1d5db;
+      color: #9ca3af;
+      background: transparent;
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .add-skill-btn:hover {
+      border-color: #6366f1;
+      color: #6366f1;
+    }
+
+    /* ======= EDUCATION ======= */
+    .edu-card {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .edu-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: #eeedfe;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .edu-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: #1a1a2e;
+      margin-bottom: 3px;
+    }
+
+    .edu-sub {
+      font-size: 13px;
+      color: #6b7280;
+    }
+
+    /* ======= CONTACT ======= */
+    .contact-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid #f3f4f6;
+    }
+
+    .contact-row:last-child { border-bottom: none; }
+
+    .contact-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #f3f4f6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    .contact-label {
+      font-size: 11px;
+      color: #9ca3af;
+      margin-bottom: 2px;
+    }
+
+    .contact-val {
+      font-size: 14px;
+      color: #1a1a2e;
+      font-weight: 500;
+    }
+
+    /* ======= CONTACT FORM ======= */
+    .form-group {
+      margin-bottom: 0.75rem;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #6b7280;
+      margin-bottom: 5px;
+      letter-spacing: 0.5px;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      font-size: 14px;
+      font-family: 'Segoe UI', sans-serif;
+      color: #1a1a2e;
+      background: #f9fafb;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .form-input:focus {
+      border-color: #6366f1;
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+      background: #fff;
+    }
+
+    .form-textarea {
+      height: 100px;
+      resize: vertical;
+    }
+
+    .form-submit {
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(135deg, #6366f1, #14b8a6);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.2s;
+      margin-top: 0.25rem;
+    }
+
+    .form-submit:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+
+    body.dark .form-input {
+      background: #2a2a3e;
+      border-color: #374151;
+      color: #f3f4f6;
+    }
+
+    body.dark .form-input:focus {
+      background: #2a2a3e;
+      border-color: #6366f1;
+    }
+
+    body.dark .form-label {
+      color: #9ca3af;
+    }
+
+    /* ======= DARK MODE BUTTON ======= */
+    .dark-btn {
+      position: fixed;
+      top: 1.5rem;
+      right: 1.5rem;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid #e5e7eb;
+      background: #ffffff;
+      font-size: 18px;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      transition: transform 0.3s ease, background 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .dark-btn:hover {
+      transform: scale(1.1) rotate(15deg);
+    }
+
+    /* ======= DARK MODE ======= */
+    body.dark {
+      background-color: #0f0f1a;
+      color: #e5e7eb;
+    }
+
+    body.dark .dark-btn {
+      background: #1e1e2e;
+      border-color: #374151;
+    }
+
+    body.dark .section {
+      background: #1e1e2e;
+      border-color: #374151;
+    }
+
+    body.dark .section-title {
+      color: #9ca3af;
+    }
+
+    body.dark .edu-title,
+    body.dark .goal-title,
+    body.dark .project-title,
+    body.dark .hobby-label,
+    body.dark .contact-val {
+      color: #f3f4f6;
+    }
+
+    body.dark .edu-sub,
+    body.dark .goal-sub,
+    body.dark .project-desc,
+    body.dark .project-sub {
+      color: #9ca3af;
+    }
+
+    body.dark .hobby-item {
+      background: #2a2a3e;
+      border-color: #374151;
+    }
+
+    body.dark .project-card {
+      border-color: #374151;
+    }
+
+    body.dark .progress-bar {
+      background: #374151;
+    }
+
+    body.dark .ptag {
+      background: #2a2a3e;
+      color: #d1d5db;
+    }
+
+    body.dark .contact-icon,
+    body.dark .skill-input {
+      background: #2a2a3e;
+      border-color: #374151;
+      color: #f3f4f6;
+    }
+
+    body.dark .add-skill-btn {
+      border-color: #374151;
+      color: #6b7280;
+    }
+
+    /* ======= EDIT BUTTON ======= */
+    .edit-btn {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: linear-gradient(135deg, #6366f1, #14b8a6);
+      color: white;
+      border: none;
+      border-radius: 50px;
+      padding: 12px 22px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(99, 102, 241, 0.4);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .edit-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 20px rgba(99, 102, 241, 0.5);
+    }
+
+    /* ======= EDIT MODE ======= */
+    .editable {
+      border: 2px dashed #6366f1 !important;
+      border-radius: 6px;
+      padding: 4px 8px !important;
+      outline: none;
+      background: rgba(99, 102, 241, 0.04);
+      transition: border-color 0.2s;
+    }
+
+    .editable:focus {
+      border-color: #14b8a6 !important;
+      background: rgba(20, 184, 166, 0.04);
+    }
+
+    /* ======= TOAST MESSAGE ======= */
+    .toast {
+      position: fixed;
+      bottom: 5rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #1a1a2e;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-size: 13px;
+      opacity: 0;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ======= ЗОРИЛГО ======= */
+    .goal-card {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .goal-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: #fef3c7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .goal-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: #1a1a2e;
+      margin-bottom: 3px;
+    }
+
+    .goal-sub {
+      font-size: 13px;
+      color: #6b7280;
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+
+    .goal-progress {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .progress-bar {
+      flex: 1;
+      height: 6px;
+      background: #e5e7eb;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #6366f1, #14b8a6);
+      border-radius: 99px;
+      transition: width 1s ease;
+    }
+
+    .progress-label {
+      font-size: 11px;
+      color: #9ca3af;
+      white-space: nowrap;
+    }
+
+    /* ======= ТӨСӨЛ ======= */
+    .project-card {
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 1rem;
+      transition: box-shadow 0.2s;
+    }
+
+    .project-card:hover {
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    }
+
+    .project-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .project-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: #eff6ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .project-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #1a1a2e;
+    }
+
+    .project-sub {
+      font-size: 12px;
+      color: #9ca3af;
+    }
+
+    .project-status {
+      margin-left: auto;
+      font-size: 11px;
+      font-weight: 600;
+      color: #059669;
+      background: #d1fae5;
+      padding: 3px 10px;
+      border-radius: 99px;
+    }
+
+    .project-desc {
+      font-size: 13px;
+      color: #6b7280;
+      line-height: 1.6;
+      margin-bottom: 10px;
+    }
+
+    .project-tags {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .ptag {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 6px;
+      background: #f3f4f6;
+      color: #374151;
+    }
+
+    /* ======= ХОББИ ======= */
+    .hobby-list {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hobby-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 8px 14px;
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: default;
+    }
+
+    .hobby-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+    }
+
+    .hobby-icon {
+      font-size: 20px;
+    }
+
+    .hobby-label {
+      font-size: 14px;
+      font-weight: 500;
+      color: #374151;
+    }
+
+    /* ======= SKILL INPUT ======= */
+    .skill-input-wrap {
+      display: none;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .skill-input-wrap.visible {
+      display: flex;
+    }
+
+    .skill-input {
+      font-size: 13px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid #d1d5db;
+      outline: none;
+      width: 130px;
+    }
+
+    .skill-input:focus {
+      border-color: #6366f1;
+    }
+
+    .skill-confirm-btn {
+      font-size: 13px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: #6366f1;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- HERO -->
+    <div class="hero">
+      <div class="avatar" title="Аватар дарна уу!">АТ</div>
+      <h1 id="name">А.Тулгаа</h1>
+      <p class="role" id="role">Software Development Learner</p>
+      <p class="bio" id="bio">
+        Би программ хангамжийн чиглэлээр өөрийгөө хөгжүүлэх сонирхолтой анхлан суралцагч
+      </p>
+      <div class="status-badge">
+        <span class="status-dot"></span>
+        Суралцаж байна
+      </div>
+    </div>
+
+    <!-- SKILLS -->
+    <div class="section">
+      <p class="section-title">Чадварууд</p>
+      <div class="skill-badges" id="skillBadges">
+        <span class="badge html">HTML</span>
+        <span class="badge css">CSS</span>
+        <button class="add-skill-btn" id="addSkillBtn" onclick="showSkillInput()">+ Нэмэх</button>
+        <div class="skill-input-wrap" id="skillInputWrap">
+          <input class="skill-input" id="skillInput" placeholder="Жишээ: JavaScript" />
+          <button class="skill-confirm-btn" onclick="addSkill()">Нэмэх</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- EDUCATION -->
+    <div class="section">
+      <p class="section-title">Боловсрол</p>
+      <div class="edu-card">
+        <div class="edu-icon">🎓</div>
+        <div>
+          <p class="edu-title" id="eduTitle">Бакалаврын зэрэг</p>
+          <p class="edu-sub" id="eduSub">Техник хангамжийн чиглэл</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ЗОРИЛГО -->
+    <div class="section">
+      <p class="section-title">Зорилго</p>
+      <div class="goal-card">
+        <div class="goal-icon">🎯</div>
+        <div>
+          <p class="goal-title">Full-stack хөгжүүлэгч болох</p>
+          <p class="goal-sub">Фронтэнд болон бэкэнд хоёуланг нь эзэмшиж, бүрэн вэб апп хөгжүүлэх</p>
+          <div class="goal-progress">
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 15%"></div>
+            </div>
+            <span class="progress-label">Эхлэл — 15%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ТӨСӨЛ -->
+    <div class="section">
+      <p class="section-title">Төсөл</p>
+      <div class="project-card">
+        <div class="project-header">
+          <div class="project-icon">💻</div>
+          <div>
+            <p class="project-title">Portfolio вэб сайт</p>
+            <p class="project-sub">Хувийн танилцуулга вэб сайт</p>
+          </div>
+          <span class="project-status">Идэвхтэй</span>
+        </div>
+        <p class="project-desc">HTML, CSS, JavaScript ашиглан хийсэн анхны вэб төсөл. Динамик skill нэмэх, засах горим, localStorage зэрэг функцтэй.</p>
+        <div class="project-tags">
+          <span class="ptag">HTML</span>
+          <span class="ptag">CSS</span>
+          <span class="ptag">JavaScript</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ХОББИ -->
+    <div class="section">
+      <p class="section-title">Хобби</p>
+      <div class="hobby-list">
+        <div class="hobby-item">
+          <span class="hobby-icon">⚽</span>
+          <span class="hobby-label">Спорт</span>
+        </div>
+        <div class="hobby-item">
+          <span class="hobby-icon">💻</span>
+          <span class="hobby-label">Програмчлал</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTACT -->
+    <div class="section">
+      <p class="section-title">Холбоо барих</p>
+      <div class="contact-row">
+        <div class="contact-icon">✉</div>
+        <div>
+          <p class="contact-label">И-мэйл</p>
+          <p class="contact-val" id="email">atulgaa360@gmail.com</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTACT FORM -->
+    <div class="section">
+      <p class="section-title">Мессеж илгээх</p>
+      <div class="form-group">
+        <label class="form-label">Нэр</label>
+        <input class="form-input" id="formName" type="text" placeholder="Таны нэр" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">И-мэйл</label>
+        <input class="form-input" id="formEmail" type="email" placeholder="example@gmail.com" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Мессеж</label>
+        <textarea class="form-input form-textarea" id="formMessage" placeholder="Таны мессеж..."></textarea>
+      </div>
+      <button class="form-submit" onclick="submitForm()">📨 Илгээх</button>
+    </div>
+
+  </div>
+
+  <!-- DARK MODE BUTTON -->
+  <button class="dark-btn" id="darkBtn" onclick="toggleDark()" title="Харанхуй горим">
+    🌙
+  </button>
+
+  <!-- EDIT BUTTON -->
+  <button class="edit-btn" id="editBtn" onclick="toggleEdit()">
+    ✏️ Засах
+  </button>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // ======= EDIT MODE =======
+    let isEditing = false;
+    const editableIds = ['name', 'role', 'bio', 'eduTitle', 'eduSub', 'email'];
+
+    function toggleEdit() {
+      isEditing = !isEditing;
+      const btn = document.getElementById('editBtn');
+
+      editableIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (isEditing) {
+          el.contentEditable = true;
+          el.classList.add('editable');
+        } else {
+          el.contentEditable = false;
+          el.classList.remove('editable');
+        }
+      });
+
+      if (isEditing) {
+        btn.innerHTML = '💾 Хадгалах';
+        showToast('Текст дээр дарж засаарай!');
+      } else {
+        btn.innerHTML = '✏️ Засах';
+        showToast('Амжилттай хадгаллаа ✓');
+      }
+    }
+
+    // ======= TOAST =======
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2500);
+    }
+
+    // ======= SKILL НЭМЭХ =======
+    function showSkillInput() {
+      document.getElementById('skillInputWrap').classList.add('visible');
+      document.getElementById('addSkillBtn').style.display = 'none';
+      document.getElementById('skillInput').focus();
+    }
+
+    // ======= localStorage ХАДГАЛАХ/УНШИХ =======
+    function saveSkills() {
+      // Хуудасн дээрх бүх skill badge-ийн текстийг цуглуулна
+      const badges = document.querySelectorAll('#skillBadges .badge');
+      const skills = Array.from(badges).map(b => ({
+        text: b.textContent,
+        type: b.classList.contains('html') ? 'html'
+            : b.classList.contains('css')  ? 'css'
+            : 'new'
+      }));
+      localStorage.setItem('tulgaa_skills', JSON.stringify(skills));
+    }
+
+    function createBadge(text, type) {
+      const badge = document.createElement('span');
+      badge.className = 'badge ' + type;
+      badge.textContent = text;
+      badge.title = 'Дарж устгана';
+      badge.onclick = () => {
+        badge.style.transform = 'scale(0)';
+        badge.style.opacity = '0';
+        setTimeout(() => {
+          badge.remove();
+          saveSkills(); // Устгасны дараа хадгална
+        }, 200);
+        showToast(text + ' устгагдлаа');
+      };
+      return badge;
+    }
+
+    function addSkill() {
+      const input = document.getElementById('skillInput');
+      const val = input.value.trim();
+      if (!val) return;
+
+      const badge = createBadge(val, 'new');
+      badge.style.animation = 'fadeInUp 0.3s ease forwards';
+
+      const wrap = document.getElementById('skillBadges');
+      wrap.insertBefore(badge, document.getElementById('addSkillBtn'));
+
+      input.value = '';
+      document.getElementById('skillInputWrap').classList.remove('visible');
+      document.getElementById('addSkillBtn').style.display = '';
+
+      saveSkills(); // Нэмсний дараа хадгална
+      showToast(val + ' нэмэгдлээ ✓');
+    }
+
+    // Enter дарахад нэмэх
+    document.getElementById('skillInput').addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') addSkill();
+    });
+
+    // ======= ХУУДАС НЭЭХЭД УНШИНА =======
+    window.onload = function() {
+      const saved = localStorage.getItem('tulgaa_skills');
+      if (!saved) return; // Хадгалагдсан зүйл байхгүй бол зогсоно
+
+      const skills = JSON.parse(saved);
+      const wrap = document.getElementById('skillBadges');
+
+      // Анхны HTML, CSS badge-ийг устгана (localStorage-аас уншиж нэмэх тул)
+      wrap.querySelectorAll('.badge').forEach(b => b.remove());
+
+      // Хадгалагдсан skill бүрийг нэмнэ
+      skills.forEach(skill => {
+        const badge = createBadge(skill.text, skill.type);
+        wrap.insertBefore(badge, document.getElementById('addSkillBtn'));
+      });
+    };
+
+    // ======= AVATAR CLICK =======
+    document.querySelector('.avatar').addEventListener('click', function() {
+      const colors = [
+        'linear-gradient(135deg, #6366f1, #14b8a6)',
+        'linear-gradient(135deg, #f59e0b, #ef4444)',
+        'linear-gradient(135deg, #10b981, #3b82f6)',
+        'linear-gradient(135deg, #ec4899, #8b5cf6)',
+      ];
+      let current = 0;
+      this.style.background = colors[current % colors.length];
+      current++;
+      showToast('Аватарын өнгө өөрчлөгдлөө 🎨');
+
+      // Эргэх анимэйшн
+      this.style.transform = 'scale(1.2) rotate(360deg)';
+      this.style.transition = 'transform 0.5s ease, background 0.3s ease';
+      setTimeout(() => {
+        this.style.transform = 'scale(1) rotate(0deg)';
+      }, 500);
+    });
+
+    // ======= ХОЛБОО БАРИХ ФОРМ =======
+    function submitForm() {
+      const name    = document.getElementById('formName').value.trim();
+      const email   = document.getElementById('formEmail').value.trim();
+      const message = document.getElementById('formMessage').value.trim();
+
+      // Талбар хоосон эсэхийг шалгана
+      if (!name) { showToast('Нэрээ бичнэ үү!'); return; }
+      if (!email) { showToast('И-мэйл бичнэ үү!'); return; }
+      if (!message) { showToast('Мессеж бичнэ үү!'); return; }
+
+      // И-мэйл формат шалгах
+      if (!email.includes('@')) { showToast('И-мэйл буруу байна!'); return; }
+
+      // Амжилттай илгээсэн мэт харуулна
+      document.getElementById('formName').value    = '';
+      document.getElementById('formEmail').value   = '';
+      document.getElementById('formMessage').value = '';
+      showToast('Мессеж амжилттай илгээгдлээ ✓');
+    }
+
+    // ======= DARK MODE =======
+    function toggleDark() {
+      const isDark = document.body.classList.toggle('dark');
+      document.getElementById('darkBtn').textContent = isDark ? '☀️' : '🌙';
+      localStorage.setItem('tulgaa_dark', isDark ? 'true' : 'false');
+      showToast(isDark ? 'Харанхуй горим 🌙' : 'Цайвар горим ☀️');
+    }
+
+    // Хуудас нээхэд dark mode-ийг сэргээх
+    if (localStorage.getItem('tulgaa_dark') === 'true') {
+      document.body.classList.add('dark');
+      document.getElementById('darkBtn').textContent = '☀️';
+    }
+  </script>
+
+</body>
+</html>
